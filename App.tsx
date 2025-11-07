@@ -11,6 +11,10 @@ export default function App() {
     Linking.openURL('https://github.com/pedrocaribe06');
   };
 
+  const handleBehancePress = () => {
+    Linking.openURL('https://www.behance.net/pedroenrico10');
+  };
+
   return (
     <ScrollView style={styles.container}>
       <StatusBar style="auto" />
@@ -113,14 +117,48 @@ export default function App() {
         <Text style={styles.sectionText}>📍 Recife - PE</Text>
         <Text style={styles.sectionText}>📧 pedroenricocaribe15@gmail.com</Text>
 
-        {/* Botões de links */}
-        <View style={styles.socialContainer}>
-          <TouchableOpacity onPress={handleLinkedInPress} style={styles.linkButton}>
-            <Text style={styles.linkText}>💼 LinkedIn</Text>
+        {/* Cards de redes sociais */}
+        <View style={styles.cardsContainer}>
+          {/* LinkedIn */}
+          <TouchableOpacity style={styles.socialCard} onPress={handleLinkedInPress}>
+            <View style={styles.socialInfo}>
+              <Image source={require('./assets/linkedIn.png')} style={styles.socialIcon} />
+              <View>
+                <Text style={styles.socialTitle}>LinkedIn</Text>
+                <Text style={styles.socialSubtitle}>Conecte-se comigo</Text>
+              </View>
+            </View>
+            <TouchableOpacity style={styles.followButton}>
+              <Text style={styles.followText}>Conecte-se</Text>
+            </TouchableOpacity>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={handleGitHubPress} style={styles.linkButton}>
-            <Text style={styles.linkText}>🐙 GitHub</Text>
+          {/* GitHub */}
+          <TouchableOpacity style={styles.socialCard} onPress={handleGitHubPress}>
+            <View style={styles.socialInfo}>
+              <Image source={require('./assets/github.png')} style={styles.socialIcon} />
+              <View>
+                <Text style={styles.socialTitle}>GitHub</Text>
+                <Text style={styles.socialSubtitle}>Projetos e Repositórios</Text>
+              </View>
+            </View>
+            <TouchableOpacity style={[styles.followButton, { backgroundColor: '#333' }]}>
+              <Text style={styles.followText}>Seguir</Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+
+           {/* Behance */}
+          <TouchableOpacity style={styles.socialCard} onPress={handleBehancePress}>
+            <View style={styles.socialInfo}>
+              <Image source={require('./assets/behance.png')} style={styles.socialIcon} />
+              <View>
+                <Text style={styles.socialTitle}>Behance</Text>
+                <Text style={styles.socialSubtitle}>Portfólio</Text>
+              </View>
+            </View>
+            <TouchableOpacity style={[styles.followButton, { backgroundColor: '#2a60e7ff' }]}>
+              <Text style={styles.followText}>Seguir</Text>
+            </TouchableOpacity>
           </TouchableOpacity>
         </View>
       </View>
@@ -170,12 +208,12 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   card: {
-    backgroundColor: '#fbfbfbff',
-    borderRadius: 12,
+    backgroundColor: '#f9f9f9',
+    borderRadius: 16,
     padding: 15,
     marginBottom: 10,
-    borderColor: '#acacacff',
-    borderWidth: 0.5,
+    borderWidth: 0.6,
+    borderColor: '#ddd',
     shadowColor: '#000',
     shadowOpacity: 0.01,
     shadowRadius: 4,
@@ -206,18 +244,44 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     fontSize: 14,
   },
-  socialContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+  cardsContainer: {
+    gap: 15,
     marginTop: 15,
   },
-  linkButton: {
-    backgroundColor: '#0077b5',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 8,
+  socialCard: {
+    backgroundColor: '#f9f9f9',
+    borderRadius: 16,
+    padding: 15,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 0.6,
+    borderColor: '#ddd',
   },
-  linkText: {
+  socialInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  socialIcon: {
+    width: 35,
+    height: 35,
+  },
+  socialTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  socialSubtitle: {
+    fontSize: 13,
+    color: '#666',
+  },
+  followButton: {
+    backgroundColor: '#0077b5',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  followText: {
     color: '#fff',
     fontWeight: 'bold',
   },
